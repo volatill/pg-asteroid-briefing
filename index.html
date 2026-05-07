@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Asteroid Partner Briefing</title>
+
+  <!-- Refined typography: Inter Tight for display, Inter for body, JetBrains Mono for technical labels. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap">
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main>
+    <section class="hero">
+      <div class="bg-orbs" aria-hidden="true">
+        <span class="orb orb-1"></span>
+        <span class="orb orb-2"></span>
+      </div>
+      <div class="wrap hero-grid">
+        <div class="hero-text">
+          <p class="eyebrow">Asteroid for Aiven Postgres AI</p>
+          <h1>Faster AI features. Lower memory cost.</h1>
+          <p class="lead">
+            Asteroid gives Aiven a practical way to make Postgres-native AI
+            workloads faster and more cost-efficient, while keeping the user
+            experience familiar.
+          </p>
+        </div>
+        <div class="hero-card">
+          <div class="big-metric">
+            <span>2 wins</span>
+            <strong>Performance + Cost</strong>
+            <div class="metric-glow" aria-hidden="true"></div>
+          </div>
+          <div class="mini-grid">
+            <div>Faster vector indexing</div>
+            <div>Lower memory pressure</div>
+            <div>Easy evaluation package</div>
+            <div>Works with Postgres AI flow</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section white">
+      <div class="wrap">
+        <div class="section-title">
+          <p class="eyebrow">The value</p>
+          <h2>Asteroid improves the customer experience and the cloud economics.</h2>
+        </div>
+        <div class="value-row">
+          <article class="value-card primary">
+            <span>01</span>
+            <h3>Faster AI workloads</h3>
+            <p>Customers can build and refresh vector indexes faster.</p>
+          </article>
+          <article class="value-card primary">
+            <span>02</span>
+            <h3>Lower memory cost</h3>
+            <p>Less pressure to buy larger Postgres instances just for vectors.</p>
+          </article>
+          <article class="value-card">
+            <span>03</span>
+            <h3>Simple adoption story</h3>
+            <p>Postgres stays the product. Asteroid improves the vector engine underneath.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap split">
+        <div>
+          <p class="eyebrow">What we deliver</p>
+          <h2>A ready-to-evaluate package.</h2>
+        </div>
+        <div class="package-list">
+          <div><strong>Installable build</strong><span>A ready-to-install build for Aiven's Linux test environment.</span></div>
+          <div><strong>Postgres integration files</strong><span>Everything needed to turn it on inside a test Postgres setup.</span></div>
+          <div><strong>Validation scripts</strong><span>Quick checks that prove install, query, and backup behavior.</span></div>
+          <div><strong>Operator guide</strong><span>Clear instructions for setup, monitoring, backup, and removal.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section white">
+      <div class="wrap">
+        <div class="section-title">
+          <p class="eyebrow">What the package proves</p>
+          <h2>The important guarantees are already testable.</h2>
+        </div>
+        <div class="guarantee-grid">
+          <article>
+            <h3>It can be installed</h3>
+            <p>Aiven can load it into a controlled Postgres test environment.</p>
+          </article>
+          <article>
+            <h3>It can run real vector queries</h3>
+            <p>Users keep the familiar Postgres AI workflow.</p>
+          </article>
+          <article>
+            <h3>It can be checked automatically</h3>
+            <p>The package includes smoke tests for fast confidence.</p>
+          </article>
+          <article>
+            <h3>It fits backup operations</h3>
+            <p>The package includes a physical-backup round-trip test.</p>
+          </article>
+          <article>
+            <h3>It is observable</h3>
+            <p>Operators can check whether the engine is ready.</p>
+          </article>
+          <article>
+            <h3>It is measurable</h3>
+            <p>Aiven can benchmark it on their own target infrastructure.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap compare">
+        <div>
+          <p class="eyebrow">How to explain it</p>
+          <h2>pgvector is the familiar baseline. Asteroid is the upgrade path.</h2>
+        </div>
+        <div class="compare-box">
+          <div class="baseline">
+            <h3>Today</h3>
+            <p>Postgres provides AI features through pgvector.</p>
+          </div>
+          <div class="arrow"><span>to</span></div>
+          <div class="asteroid">
+            <h3>With Asteroid</h3>
+            <p>The same Postgres AI story gets a faster, more memory-efficient vector engine.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section final">
+      <div class="wrap final-grid">
+        <div>
+          <p class="eyebrow">Next step</p>
+          <h2>Aiven can evaluate it in a focused test cycle.</h2>
+        </div>
+        <div class="steps">
+          <span>Install</span>
+          <span>Run checks</span>
+          <span>Test backup</span>
+          <span>Benchmark</span>
+          <span>Discuss rollout</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // IntersectionObserver-based reveal: progressively surfaces each section
+    // as it enters the viewport. Honours prefers-reduced-motion.
+    (function () {
+      var prefersReduce = window.matchMedia &&
+                          window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      // Targets to fade-in. Scoped tightly so we don't grab text we shouldn't animate.
+      var targets = document.querySelectorAll(
+        '.hero-text, .hero-card, .section-title, .value-card, ' +
+        '.split > div, .package-list > div, .guarantee-grid > article, ' +
+        '.compare > div, .compare-box > div, .final-grid > div, .steps > span'
+      );
+      targets.forEach(function (el, i) {
+        el.classList.add('reveal');
+        // Stagger: 60ms per element, capped at 360ms.
+        el.style.setProperty('--reveal-delay', Math.min(i * 60, 360) + 'ms');
+      });
+
+      if (prefersReduce || !('IntersectionObserver' in window)) {
+        targets.forEach(function (el) { el.classList.add('in-view'); });
+        return;
+      }
+
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('in-view');
+            io.unobserve(entry.target);
+          }
+        });
+      }, { rootMargin: '0px 0px -8% 0px', threshold: 0.04 });
+
+      targets.forEach(function (el) { io.observe(el); });
+    })();
+  </script>
+</body>
+</html>
