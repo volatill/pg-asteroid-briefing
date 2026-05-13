@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Asteroid · Validation Benchmarks</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap">
+
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="benchmarks.css">
+</head>
+<body>
+  <nav class="topnav">
+    <div class="wrap topnav-row">
+      <a class="brand" href="index.html">Asteroid</a>
+      <div class="topnav-links">
+        <a href="index.html">Overview</a>
+        <a href="benchmarks.html" class="active">Benchmarks</a>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+
+    <!-- ==================== HERO ==================== -->
+    <section class="hero benchmark-hero">
+      <div class="bg-orbs" aria-hidden="true">
+        <span class="orb orb-1"></span>
+        <span class="orb orb-2"></span>
+      </div>
+      <div class="wrap hero-grid">
+        <div class="hero-text">
+          <p class="eyebrow">Validation benchmarks</p>
+          <h1>Measured, reproducible, partner-ready.</h1>
+          <p class="lead">
+            We benchmarked Asteroid (<code class="mono">pglsmvec</code>) against
+            <code class="mono">pgvector hnsw</code> on industry-standard
+            SIFT and GIST datasets, from 100 thousand to 10 million vectors.
+            Same Postgres, same machine, same configuration budget.
+          </p>
+        </div>
+        <div class="hero-card benchmark-hero-card">
+          <p class="eyebrow">Headline</p>
+          <ul class="headline-list">
+            <li>
+              <strong>Up to 16×</strong>
+              <span>faster index build</span>
+            </li>
+            <li>
+              <strong>Up to 5×</strong>
+              <span>higher concurrent insert throughput</span>
+            </li>
+            <li>
+              <strong>+54% to +85%</strong>
+              <span>single-thread query throughput</span>
+            </li>
+            <li>
+              <strong>Up to 10M</strong>
+              <span>vectors validated in a 16 GB budget</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ==================== BUILD TIME ==================== -->
+    <section class="section white">
+      <div class="wrap">
+        <div class="section-title">
+          <p class="eyebrow">Indexing speed</p>
+          <h2>Asteroid builds vector indexes dramatically faster.</h2>
+          <p class="subdesc">
+            Building (or rebuilding) a vector index is the workload customers
+            hit hardest during onboarding and refresh windows. Across every
+            production-scale dataset we tested, Asteroid finishes the job in
+            a small fraction of the time.
+          </p>
+        </div>
+
+        <div class="chart-card">
+          <h3>Index build time, in seconds (lower is better)</h3>
+          <div class="bar-chart">
+            <div class="bar-row">
+              <div class="bar-label">GIST&#8209;100K</div>
+              <div class="bar-track">
+                <div class="bar pglsmvec" style="--w: 8%"><span class="bar-value">11 s</span></div>
+              </div>
+              <div class="bar-track">
+                <div class="bar hnsw" style="--w: 100%"><span class="bar-value">138 s</span></div>
+              </div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-label">SIFT&#8209;1M</div>
+              <div class="bar-track">
+                <div class="bar pglsmvec" style="--w: 6%"><span class="bar-value">50 s</span></div>
+              </div>
+              <div class="bar-track">
+                <div class="bar hnsw" style="--w: 100%"><span class="bar-value">818 s</span></div>
+              </div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-label">SIFT&#8209;4M</div>
+              <div class="bar-track">
+                <div class="bar pglsmvec" style="--w: 15%"><span class="bar-value">257 s</span></div>
+              </div>
+              <div class="bar-track">
+                <div class="bar hnsw" style="--w: 100%"><span class="bar-value">1 767 s</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="legend">
+            <span class="legend-item"><span class="swatch pglsmvec"></span>Asteroid (pglsmvec)</span>
+            <span class="legend-item"><span class="swatch hnsw"></span>pgvector HNSW</span>
+          </div>
+        </div>
+
+        <div class="speedup-row">
+          <div class="speedup-card">
+            <strong>12.5×</strong>
+            <span>faster on GIST&#8209;100K</span>
+          </div>
+          <div class="speedup-card primary">
+            <strong>16.4×</strong>
+            <span>faster on SIFT&#8209;1M</span>
+          </div>
+          <div class="speedup-card">
+            <strong>6.9×</strong>
+            <span>faster on SIFT&#8209;4M</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ==================== INSERT THROUGHPUT ==================== -->
+    <section class="section white">
+      <div class="wrap">
+        <div class="section-title">
+          <p class="eyebrow">Insert throughput</p>
+          <h2>Append-friendly under live concurrent load.</h2>
+          <p class="subdesc">
+            Real applications continuously ingest new vectors &mdash; embedding
+            new documents, user events, retrieval pipelines. The underlying
+            storage engine&rsquo;s append path makes Asteroid the clear winner
+            here.
+          </p>
+        </div>
+
+        <div class="chart-card">
+          <h3>Concurrent INSERT throughput at <span class="mono">c=4</span> (committed inserts/s &mdash; higher is better)</h3>
+          <div class="bar-chart">
+            <div class="bar-row">
+              <div class="bar-label">SIFT&#8209;1M</div>
+              <div class="bar-track">
+                <div class="bar pglsmvec" style="--w: 100%"><span class="bar-value">5 126</span></div>
+              </div>
+              <div class="bar-track">
+                <div class="bar hnsw" style="--w: 21%"><span class="bar-value">1 059</span></div>
+              </div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-label">SIFT&#8209;4M</div>
+              <div class="bar-track">
+                <div class="bar pglsmvec" style="--w: 83%"><span class="bar-value">4 276</span></div>
+              </div>
+              <div class="bar-track">
+                <div class="bar hnsw" style="--w: 45%"><span class="bar-value">2 301</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="legend">
+            <span class="legend-item"><span class="swatch pglsmvec"></span>Asteroid (pglsmvec)</span>
+            <span class="legend-item"><span class="swatch hnsw"></span>pgvector HNSW</span>
+          </div>
+        </div>
+
+        <div class="duo-card">
+          <div class="duo-item primary">
+            <p class="eyebrow">Throughput</p>
+            <strong>4.8×</strong>
+            <span>more committed inserts per second on SIFT&#8209;1M (5 126 vs 1 059)</span>
+          </div>
+          <div class="duo-item primary">
+            <p class="eyebrow">Tail latency</p>
+            <strong>4×</strong>
+            <span>lower insert p95: 1.20 ms vs 4.81 ms</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ==================== SEARCH SINGLE-THREAD ==================== -->
+    <section class="section">
+      <div class="wrap">
+        <div class="section-title">
+          <p class="eyebrow">Search throughput</p>
+          <h2>Higher per-connection query throughput, every dataset.</h2>
+          <p class="subdesc">
+            Across the four datasets we tested, Asteroid delivers
+            consistently higher single-thread query throughput &mdash;
+            from 48&thinsp;% over HNSW on SIFT&#8209;100K to 85&thinsp;%
+            faster on SIFT&#8209;1M.
+          </p>
+        </div>
+
+        <div class="chart-card">
+          <h3>Single-thread search throughput (queries/s &mdash; higher is better)</h3>
+          <div class="bar-chart">
+            <div class="bar-row">
+              <div class="bar-label">SIFT&#8209;100K</div>
+              <div class="bar-track">
+                <div class="bar pglsmvec" style="--w: 100%"><span class="bar-value">2 391</span></div>
+              </div>
+              <div class="bar-track">
+                <div class="bar hnsw" style="--w: 68%"><span class="bar-value">1 618</span></div>
+              </div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-label">SIFT&#8209;1M</div>
+              <div class="bar-track">
+                <div class="bar pglsmvec" style="--w: 100%"><span class="bar-value">330</span></div>
+              </div>
+              <div class="bar-track">
+                <div class="bar hnsw" style="--w: 54%"><span class="bar-value">178</span></div>
+              </div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-label">SIFT&#8209;4M</div>
+              <div class="bar-track">
+                <div class="bar pglsmvec" style="--w: 100%"><span class="bar-value">295</span></div>
+              </div>
+              <div class="bar-track">
+                <div class="bar hnsw" style="--w: 65%"><span class="bar-value">192</span></div>
+              </div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-label">GIST&#8209;100K</div>
+              <div class="bar-track">
+                <div class="bar pglsmvec" style="--w: 100%"><span class="bar-value">389</span></div>
+              </div>
+              <div class="bar-track">
+                <div class="bar hnsw" style="--w: 66%"><span class="bar-value">258</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="legend">
+            <span class="legend-item"><span class="swatch pglsmvec"></span>Asteroid (pglsmvec)</span>
+            <span class="legend-item"><span class="swatch hnsw"></span>pgvector HNSW</span>
+          </div>
+        </div>
+
+        <div class="speedup-row">
+          <div class="speedup-card">
+            <strong>+48%</strong>
+            <span>SIFT&#8209;100K</span>
+          </div>
+          <div class="speedup-card primary">
+            <strong>+85%</strong>
+            <span>SIFT&#8209;1M</span>
+          </div>
+          <div class="speedup-card">
+            <strong>+54%</strong>
+            <span>SIFT&#8209;4M</span>
+          </div>
+          <div class="speedup-card">
+            <strong>+51%</strong>
+            <span>GIST&#8209;100K</span>
+          </div>
+        </div>
+
+        <p class="footnote">
+          Tail latency improves too. On SIFT&#8209;1M single-thread, Asteroid&rsquo;s
+          <span class="mono">p99</span> comes in at 4.6&nbsp;ms versus 19.2&nbsp;ms
+          for HNSW &mdash; a 4&times; better experience on the slowest fraction
+          of queries.
+        </p>
+      </div>
+    </section>
+
+
+    <!-- ==================== SCALE-OUT ==================== -->
+    <section class="section white">
+      <div class="wrap">
+        <div class="section-title">
+          <p class="eyebrow">Proven at scale</p>
+          <h2>Asteroid handles 10 million vectors in modest memory.</h2>
+          <p class="subdesc">
+            We&rsquo;ve validated Asteroid on the standard ten-million-vector
+            SIFT stress workload inside a 16&nbsp;GB memory budget &mdash; the
+            kind of footprint a customer instance actually has, not the
+            unbounded benchmark sandbox.
+          </p>
+        </div>
+
+        <div class="scale-grid">
+          <div class="scale-card">
+            <p class="eyebrow">Dataset</p>
+            <strong>SIFT&#8209;10M</strong>
+            <span>10 million vectors, 128 dimensions, BIGANN base.</span>
+          </div>
+          <div class="scale-card primary">
+            <p class="eyebrow">Single-thread search</p>
+            <strong>210 QPS</strong>
+            <span><span class="mono">p95</span>&thinsp;=&thinsp;6.05&nbsp;ms &mdash; graceful degradation from 1M scale.</span>
+          </div>
+          <div class="scale-card">
+            <p class="eyebrow">Concurrent search</p>
+            <strong>411 QPS</strong>
+            <span>at <span class="mono">c=4</span>, with <span class="mono">p95</span>&thinsp;=&thinsp;13.7&nbsp;ms.</span>
+          </div>
+          <div class="scale-card">
+            <p class="eyebrow">Concurrent insert</p>
+            <strong>1 098 / s</strong>
+            <span>committed inserts at <span class="mono">c=4</span>.</span>
+          </div>
+          <div class="scale-card">
+            <p class="eyebrow">Stability</p>
+            <strong>0 OOMs</strong>
+            <span>over the full 16 GB cgroup soak.</span>
+          </div>
+          <div class="scale-card">
+            <p class="eyebrow">Memory headroom</p>
+            <strong>1 GB <span class="mono">shared_buffers</span></strong>
+            <span>matched the budget customer instances actually run with.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ==================== METHODOLOGY ==================== -->
+    <section class="section">
+      <div class="wrap">
+        <div class="section-title">
+          <p class="eyebrow">Methodology</p>
+          <h2>Same Postgres, same machine, matched configuration.</h2>
+        </div>
+
+        <div class="method-grid">
+          <div>
+            <p class="eyebrow">Hardware</p>
+            <p>Ubuntu 22.04 host, 32 vCPU, 125 GB RAM. Each benchmark cell runs
+              inside a Docker container with explicit cgroup limits &mdash; 4 GB
+              for the 1M-scale comparison, 16 GB for the 4M and 10M
+              stress test &mdash; so we measure real memory behaviour, not
+              just raw machine capability.</p>
+          </div>
+          <div>
+            <p class="eyebrow">Software</p>
+            <p>PostgreSQL 17.9 + pgvector 0.8.2 + pglsmvec 0.1.0 (in-memory
+              build path via RNN-Descent). Identical
+              <span class="mono">maintenance_work_mem</span>, identical
+              parallel-build worker counts (4), identical
+              <span class="mono">ef_search</span> = 128 between methods.</p>
+          </div>
+          <div>
+            <p class="eyebrow">Datasets</p>
+            <p>BIGANN SIFT corpus (128-dim) at 100K, 1M, 4M, and 10M scales;
+              GIST&#8209;100K (960-dim) for the high-dimensional case. Each
+              query batch uses 10 000 fixed queries with brute-force ground
+              truth so quality numbers are reproducible.</p>
+          </div>
+          <div>
+            <p class="eyebrow">Reproducibility</p>
+            <p>The full evaluation harness is open and runs end-to-end via
+              a single shell command. Per-cell raw JSON, CSV, and Markdown
+              reports are archived alongside the campaign. Both the SIFT&#8209;1M
+              v4 campaign and the SIFT&#8209;4M / 10M stress campaign are available
+              in full on request.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+  </main>
+
+  <script>
+    (function () {
+      var prefersReduce = window.matchMedia &&
+                          window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      var targets = document.querySelectorAll(
+        '.hero-text, .hero-card, .section-title, .chart-card, ' +
+        '.speedup-card, .duo-item, .scale-card, .method-grid > div, ' +
+        '.final-grid > div, .steps > span'
+      );
+      targets.forEach(function (el, i) {
+        el.classList.add('reveal');
+        el.style.setProperty('--reveal-delay', Math.min(i * 50, 320) + 'ms');
+      });
+
+      if (prefersReduce || !('IntersectionObserver' in window)) {
+        targets.forEach(function (el) { el.classList.add('in-view'); });
+        return;
+      }
+
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('in-view');
+            // Trigger bar animation
+            entry.target.querySelectorAll('.bar').forEach(function (b) {
+              b.classList.add('grow');
+            });
+            io.unobserve(entry.target);
+          }
+        });
+      }, { rootMargin: '0px 0px -6% 0px', threshold: 0.04 });
+
+      targets.forEach(function (el) { io.observe(el); });
+    })();
+  </script>
+</body>
+</html>
